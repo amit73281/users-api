@@ -8,6 +8,7 @@ export const ROLES = ['customer', 'admin'];
 // Optional fields are stored as null so every user has the same shape.
 const withDefaults = (profile) => ({
   ...profile,
+  avatar: profile.avatar ?? null,
   phone: profile.phone ?? null,
   dateOfBirth: profile.dateOfBirth ?? null,
   address: profile.address ?? null,
@@ -112,6 +113,10 @@ export class UsersService {
       passwordHash: null, // OAuth-only account: cannot log in with a password
     });
     return toPublicUser(user);
+  }
+  async setAvatar(id, avatar) {
+    await this.getById(id);
+    return toPublicUser(await this.users.update(id, { avatar }));
   }
 
   async #assertEmailAvailable(email, exceptId) {
